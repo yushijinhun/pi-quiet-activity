@@ -420,7 +420,6 @@ function assertLiveView(): void {
 			{ type: "toolCall", id: "earlier-call", name: "smoke_tool", arguments: {} },
 		], "toolUse"));
 		const earlierTool = toolComponent("earlier-call");
-		void harness.command("live on", harness.ctx);
 		mock.timers.tick(1000);
 
 		// The current run renders like Pi's normal transcript; earlier runs stay hidden.

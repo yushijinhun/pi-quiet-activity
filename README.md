@@ -18,14 +18,14 @@ User: Do this.
 
 Built-in file, shell (including PowerShell), search, web, MCP, task, and question tools receive concise labels. Codemode displays `Running a script...` without exposing script contents; its nested tool calls temporarily show their own activity, then restore the parent label. Tool discovery displays `Finding tools for <query>...`. Native MCP names such as `mcp__context7__resolve-library-id` display `Calling MCP context7/resolve-library-id...`; proxy calls include the server and tool when those fields are available. Unknown tools display `Using <tool-name>...`. Long details are normalized to one line and truncated. Terminal control sequences are removed, and common credentials in commands or URLs are redacted.
 
-The TUI hides:
+When [live view](#live-view) is off, the TUI hides:
 
 - thinking/reasoning blocks
 - intermediate assistant narration attached to tool-using turns
 - all built-in and extension tool calls/results
 - the final answer while it is still streaming
 
-With [live view](#live-view) on, the current run shows these while the agent works and hides them when the run completes.
+By default, live view shows these details during the current run and folds them away when it completes.
 
 When the agent settles, the working line disappears and a compact elapsed time appears in dimmed text before the finalized answer, such as `Worked for 45s`, `Worked for 1m 23s`, or `Worked for 2h 12m`. On Pi 1.1 or newer, cancelling a run stops the timer without adding a completion line or changing an earlier answer's elapsed time. Pi's own cancellation notice remains visible when present. The extension does not add anything to the footer.
 
@@ -85,7 +85,7 @@ Control the timer independently of quiet mode:
 {
   "enabled": true,
   "timerEnabled": true,
-  "liveEnabled": false
+  "liveEnabled": true
 }
 ```
 
@@ -93,7 +93,7 @@ Existing configs without `timerEnabled` default to having the timer on. Turning 
 
 ## Live view
 
-Live view shows the current run while the agent works and hides it again when the run completes. It is **off by default**:
+Live view shows the current run while the agent works and hides it again when the run completes. It is **on by default**:
 
 ```text
 /quiet-activity live

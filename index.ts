@@ -68,10 +68,10 @@ function loadSettings(): Settings {
 		return {
 			mode: config.enabled === false ? "disabled" : "enabled",
 			timerEnabled: config.timerEnabled !== false,
-			liveEnabled: config.liveEnabled === true,
+			liveEnabled: config.liveEnabled !== false,
 		};
 	} catch {
-		return { mode: "enabled", timerEnabled: true, liveEnabled: false };
+		return { mode: "enabled", timerEnabled: true, liveEnabled: true };
 	}
 }
 
